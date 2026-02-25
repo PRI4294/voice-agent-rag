@@ -1,0 +1,14 @@
+# Core dependencies
+fastrtc[stt]>=0.0.19
+kokoro>=0.9.4
+loguru>=0.7.3
+
+# Local model dependencies
+transformers>=4.43.0
+torch>=2.0.0
+accelerate>=0.20.0
+safetensors>=0.3.0
+
+# Audio and numerical processing
+numpy>=1.24.0
+scipy>=1.10.0

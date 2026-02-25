@@ -1,0 +1,16 @@
+[project]
+name = "local-voice-agent"
+version = "0.1.0"
+description = "A real-time voice conversation system powered entirely by local AI models — complete privacy by design."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastrtc[stt]>=0.0.19",
+    "kokoro-onnx>=0.4.7",
+    "loguru>=0.7.3",
+    "transformers>=4.43.0",
+    "torch>=2.0.0",
+    "torchaudio>=2.0.0",
+    "accelerate>=0.20.0",
+    "safetensors>=0.3.0",
+]

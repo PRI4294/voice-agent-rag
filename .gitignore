@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Model weights (large files - download separately)
+Llama-3.2-1B/
+moonshine-base/
+Kokoro-82M/
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# UV
+.python-version
+
+# Lock file
+uv.lock
