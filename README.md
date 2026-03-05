@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🎙️ Local Voice AI Agent
+# 🎙️ Local Voice AI Agent with RAG
 
-**A real-time voice conversation system powered entirely by local AI models.**
+**A real-time voice conversation system powered entirely by local AI models with Resume-based Question Answering.**
 **No cloud APIs. No data leaving your machine. Complete privacy by design.**
 
 [![Python](https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -23,6 +23,7 @@
 | **Real-time Speech-to-Text** | Moonshine model converts voice to text locally |
 | **Local LLM Inference** | Llama 3.2 1B generates intelligent responses on-device |
 | **Text-to-Speech Synthesis** | Kokoro 82M produces natural-sounding voice output |
+| **Resume RAG Integration** | Upload resumes for context-aware question answering |
 | **Web Interface** | Browser-based UI via Gradio and WebRTC |
 | **GPU Acceleration** | Optimized for NVIDIA RTX 4060/4080 with CUDA |
 | **Complete Privacy** | All processing happens locally — zero telemetry |
@@ -30,15 +31,16 @@
 ## 🏗️ Architecture
 
 ```
-User Voice → [ Moonshine STT ] → Text → [ Llama 3.2 LLM ] → Response → [ Kokoro TTS ] → Audio Output
-                                                ↑
-                                      WebRTC Stream (FastRTC + Gradio)
+User Voice → [ Moonshine STT ] → Text → [ RAG Engine ] → Context → [ Llama 3.2 LLM ] → Response → [ Kokoro TTS ] → Audio Output
+                                                ↑                                      ↑
+                                      Resume Upload                    WebRTC Stream (FastRTC + Gradio)
 ```
 
-| Stage | Model | Role |
-|-------|-------|------|
+| Stage | Model/Component | Role |
+|-------|----------------|------|
 | Speech-to-Text | Moonshine Base | Converts audio to text (16 kHz, beam search) |
-| Language Model | Llama 3.2 1B | Generates responses using Llama 3 chat template |
+| RAG Engine | SimpleRAG | Processes resumes, retrieves relevant chunks |
+| Language Model | Llama 3.2 1B | Generates responses using resume context |
 | Text-to-Speech | Kokoro 82M | Synthesizes 24 kHz speech audio |
 
 ## 🚀 Quick Start
@@ -78,7 +80,7 @@ Download and place the following model directories in the project root:
 ### Run
 
 ```bash
-python local_voice_chat.py
+python fixed_voice_agent.py
 ```
 
 The Gradio web interface will launch automatically in your default browser.
@@ -87,8 +89,10 @@ The Gradio web interface will launch automatically in your default browser.
 
 ```
 voice-agent-local/
-├── local_voice_chat.py        # Application entry point — WebRTC stream + Gradio UI
+├── fixed_voice_agent.py       # Main application — Voice agent with RAG integration
+├── local_voice_chat.py        # Original voice agent — WebRTC stream + Gradio UI
 ├── gpu_config.py              # Core engine — model loading, inference, GPU management
+├── rag_engine.py              # RAG functionality — Resume processing and retrieval
 ├── requirements.txt           # Python dependencies
 ├── pyproject.toml             # Project metadata
 ├── PROJECT_REPORT.md          # Detailed project report
